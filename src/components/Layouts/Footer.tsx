@@ -68,22 +68,24 @@ export default function Footer({
           </div>
 
           <div className="flex w-full justify-center items-end flex-row bg-linear-to-b from-10% from-black/0 to-black to-60% p-10 h-75">
-            <div className="md:text-base text-sm text-white font-normal font-inter flex flex-col items-center">
-              Digital Invitation by
-              <a
-                className="flex items-center"
-                href="https://www.instagram.com/harvensnjaya/"
-                target="_blank"
-              >
-                <IoLogoInstagram /> @harvensnjaya{" "}
-              </a>
-              <a
-                className="flex items-center"
-                href="https://www.instagram.com/audryan_h.n/"
-                target="_blank"
-              >
-                <IoLogoInstagram /> @audryan_h.n
-              </a>
+            <div className="font-inter font-normal flex flex-col items-center gap-2 text-center">
+              <p className="text-xs text-white/60">
+                © {new Date().getFullYear()} Stellar Organizer. All rights
+                reserved.
+              </p>
+
+              <div className="flex items-center gap-1.5 text-xs text-white/60">
+                Made by
+                <a
+                  className="inline-flex items-center gap-1 text-[#B08D4F] font-medium hover:text-white transition-colors duration-200"
+                  href="https://www.instagram.com/harvensnjaya/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Harven Sanjaya
+                  <IoLogoInstagram size={14} />
+                </a>
+              </div>
             </div>
           </div>
         </div>

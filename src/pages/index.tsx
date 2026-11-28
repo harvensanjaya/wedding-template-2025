@@ -173,7 +173,7 @@ export default function Home() {
   return (
     <div className="w-full">
       {isActive ? (
-        <div className="w-full h-screen overflow-hidden">
+        <div className="w-full overflow-hidden">
           <CoverScreen
             onClick={toggleView}
             coverImage={couple.image_cover ?? undefined}
@@ -203,7 +203,7 @@ export default function Home() {
         </div>
       ) : (
         <div className="w-full relative">
-          <Navbar />
+          <Navbar groomName={couple.groom.name} brideName={couple.bride.name} />
           <MusicPlayer
             className="md:bottom-10 md:right-10 bottom-6 right-6"
             songUrl={couple.wedding_song.url ?? undefined}

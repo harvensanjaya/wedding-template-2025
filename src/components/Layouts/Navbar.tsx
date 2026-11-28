@@ -15,7 +15,19 @@ const SECTIONS = [
   { id: "wishes", label: "WISHES" },
 ];
 
-export default function Navbar() {
+interface NavbarProps {
+  groomName?: string;
+  brideName?: string;
+}
+
+function getFirstName(fullName: string): string {
+  return fullName.trim().split(" ")[0] ?? fullName;
+}
+
+export default function Navbar({
+  groomName = "...",
+  brideName = "...",
+}: Readonly<NavbarProps>) {
   const [showMenu, setShowMenu] = useState<boolean>(false);
   const activeId = useScrollSpy(SECTIONS.map((s) => s.id));
   const navState = useNavbarState({
@@ -34,11 +46,11 @@ export default function Navbar() {
           opacity: navState === "hidden" ? 0 : 1,
         }}
       >
-        <div className='flex justify-center items-center w-full max-w-250 mx-auto'>
-          <div className='flex-1 text-white font-italiana text-2xl px-5'>
-            Nico & Devi
+        <div className="flex justify-center items-center w-full max-w-250 mx-auto">
+          <div className="flex-1 text-white font-italiana text-2xl px-5">
+            {getFirstName(groomName)} & {getFirstName(brideName)}
           </div>
-          <ul className='flex-1 md:flex hidden font-inter gap-10 justify-end text-base text-white '>
+          <ul className="flex-1 md:flex hidden font-inter gap-10 justify-end text-base text-white ">
             {SECTIONS.map((s) => (
               <li key={s.id}>
                 <button
@@ -52,11 +64,11 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <button className='md:p-0 p-5' onClick={() => setShowMenu(!showMenu)}>
+          <button className="md:p-0 p-5" onClick={() => setShowMenu(!showMenu)}>
             {showMenu === true ? (
-              <IoMdClose className='text-white md:hidden text-2xl ' />
+              <IoMdClose className="text-white md:hidden text-2xl " />
             ) : (
-              <TbMenu3 className='text-white md:hidden text-2xl ' />
+              <TbMenu3 className="text-white md:hidden text-2xl " />
             )}
           </button>
         </div>

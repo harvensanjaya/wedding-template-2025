@@ -9,7 +9,7 @@
 }
 
 ::selection {
-  background-color: red; /* warna highlight */
+  background-color: #9e7720; /* warna highlight */
   color: black; /* warna teks saat di-highlight */
   opacity: 1;
 }

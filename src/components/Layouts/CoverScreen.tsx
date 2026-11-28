@@ -54,7 +54,7 @@ export default function CoverScreen({
         />
 
         <motion.div
-          className="relative mx-auto z-50 xl:w-2/5 md:w-3/5 sm:w-4/5 w-full bg-white h-screen sm:py-10 py-20 flex flex-col justify-center sm:gap-10 gap-20 transition-all duration-300 overflow-hidden"
+          className="relative mx-auto z-50 xl:w-2/5 md:w-3/5 sm:w-4/5 w-full bg-white h-screen sm:py-10 py-20 flex flex-col justify-center sm:gap-10 gap-5 transition-all duration-300 overflow-hidden"
           initial="hidden"
           animate="visible"
           exit="hidden"
@@ -74,7 +74,7 @@ export default function CoverScreen({
             <motion.img
               src={coverImage}
               alt="Cover"
-              className="z-20 xl:w-1/2 lg:w-3/7 max-w-4/7 rounded-2xl shadow-xl/40 mb-10 aspect-3/4 object-cover transition-all duration-300"
+              className="z-20 xl:w-1/2 lg:w-3/7 max-w-4/7 rounded-2xl shadow-xl/40 sm:mb-10 mb-5 aspect-3/4 object-cover transition-all duration-300"
               variants={{
                 hidden: { opacity: 0 },
                 visible: { opacity: 1 },
@@ -92,7 +92,7 @@ export default function CoverScreen({
               The Wedding Of
             </motion.h2>
             <motion.h1
-              className="font-italiana lg:text-7xl sm:text-6xl text-5xl transition-all duration-300"
+              className="font-italiana lg:text-7xl sm:text-6xl text-4xl transition-all duration-300 text-center"
               variants={{
                 hidden: { opacity: 0 },
                 visible: { opacity: 1 },
@@ -157,6 +157,8 @@ export default function CoverScreen({
               <Button onClick={onClick}>Open Full Invitation</Button>
             )}
           </motion.div>
+
+          <div className="sm:hidden h-24 shrink-0" aria-hidden="true" />
 
           <motion.div
             className="absolute -top-70 right-5 z-10 pointer-events-none"
