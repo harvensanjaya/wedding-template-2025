@@ -10,6 +10,7 @@ import Footer from "../components/Layouts/Footer";
 import GallerySection from "../components/Layouts/GallerySection";
 import GroomBrideSection from "../components/Layouts/GroomBrideSection";
 import HeroSection from "../components/Layouts/HeroSection";
+import InvitationNotFound from "../components/Layouts/InvitationNotFound";
 import Navbar from "../components/Layouts/Navbar";
 import RsvpSection from "../components/Layouts/RsvpSection";
 import SendGiftSection from "../components/Layouts/SendGiftSection";
@@ -159,11 +160,7 @@ export default function Home() {
   }
 
   if (error || !couple) {
-    return (
-      <div className="w-full h-screen flex items-center justify-center">
-        <p>{error ?? "Undangan tidak ditemukan"}</p>
-      </div>
-    );
+    return <InvitationNotFound />;
   }
 
   const mainEvent =

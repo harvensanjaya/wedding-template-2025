@@ -40,10 +40,20 @@ const heroPhotos: HeroPhoto[] = [
   { src: "/images/portfolio/5.jpeg", position: "center" },
   { src: "/images/portfolio/7.jpeg", position: "center" },
   { src: "/images/portfolio/8.jpeg", position: "center" },
+  { src: "/images/portfolio/9.jpeg", position: "center" },
 ];
 
 const waLink = (text: string) =>
   `https://wa.me/${DATA.whatsapp}?text=${encodeURIComponent(text)}`;
+
+const WA_MESSAGE = [
+  "Halo Stellar Wedding,",
+  "saya mau tanya jasa Wedding Organizer 📋",
+  "",
+  "◘ Nama : ",
+  "◘ Tanggal Acara: ",
+  "◘ Venue (jika sudah ada): ",
+].join("\n");
 
 const SprigMotif = ({ className }: { className?: string }) => (
   <svg
@@ -165,6 +175,13 @@ const portfolio: PortfolioItem[] = [
     photo: "/images/portfolio/2.jpeg",
     position: "center",
   },
+  {
+    groomName: "Jimmy",
+    brideName: "Figrina",
+    place: "Jakarta, 2026",
+    photo: "/images/portfolio/9.jpeg",
+    position: "center",
+  },
 ];
 
 interface TestimonialItem {
@@ -182,6 +199,13 @@ const testimonials: TestimonialItem[] = [
     groomName: "Satrio",
     brideName: "Anissa",
     photo: "/images/portfolio/3.jpeg",
+  },
+  {
+    quote:
+      "Pengalaman yang sangat menyenangkan bersama Stellar WO! Kami dan seluruh keluarga sangat puas dengan kualitas pelayanan yang diberikan. Timnya ramah, responsif, dan sangat membantu selama acara pernikahan kami. Terima kasih sudah mendampingi kami di hari istimewa ini. Semoga Stellar WO semakin sukses dan terus memberikan pelayanan terbaik untuk pasangan-pasangan lainnya!",
+    groomName: "Jimmy",
+    brideName: "Figrina",
+    photo: "/images/portfolio/9.jpeg",
   },
 ];
 
@@ -483,11 +507,7 @@ export default function CompanyProfile() {
             <a href="#portofolio">Portofolio</a>
             <a href="#kontak">Kontak</a>
           </nav>
-          <a
-            className="cta"
-            href={waLink("Halo, saya mau konsultasi wedding organizer.")}
-            target="_blank"
-          >
+          <a className="cta" href={waLink(WA_MESSAGE)} target="_blank">
             Konsultasi
           </a>
         </div>
@@ -525,7 +545,7 @@ export default function CompanyProfile() {
           <div className="ctas">
             <a
               className="btn btn-primary"
-              href={waLink("Halo, saya mau konsultasi wedding organizer.")}
+              href={waLink(WA_MESSAGE)}
               target="_blank"
             >
               Konsultasi Gratis
@@ -711,7 +731,7 @@ export default function CompanyProfile() {
           <a
             className="btn btn-primary"
             style={{ color: "#17241C" }}
-            href={waLink("Halo, saya mau konsultasi wedding organizer.")}
+            href={waLink(WA_MESSAGE)}
             target="_blank"
           >
             Chat via WhatsApp
