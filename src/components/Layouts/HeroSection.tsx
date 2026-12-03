@@ -15,6 +15,11 @@ function getFirstName(fullName: string): string {
   return fullName.trim().split(" ")[0] ?? fullName;
 }
 
+// "24 November 2025" -> "24 • November • 2025"
+function formatDateWithDots(date: string): string {
+  return date.split(" ").filter(Boolean).join(" • ");
+}
+
 export default function HeroSection({
   id = "",
   groomName = "...",
@@ -24,43 +29,37 @@ export default function HeroSection({
 }: Readonly<HeroSectionProps>) {
   return (
     <motion.div
-      className="w-full h-screen flex md:flex-row flex-col relative"
+      className="relative w-full h-svh overflow-hidden"
       id={id}
       variants={fadeUpSection}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true }}
     >
-      <div className="flex flex-col items-center justify-center flex-1">
-        <h2 className="font-italiana lg:text-6xl md:text-5xl sm:text-4xl text-3xl transition-all duration-300">
+      <img
+        src={jumbotronImage}
+        alt=""
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+
+      {/* Overlay gelap: atas lebih pekat supaya navbar transparan tetap terbaca */}
+      <div className="absolute inset-0 bg-linear-to-b from-black/50 via-black/25 to-black/60" />
+
+      <div className="relative z-10 flex h-full flex-col items-center justify-center gap-4 md:gap-6 px-6 text-center text-white">
+        <h2 className="font-italiana uppercase tracking-[0.25em] lg:text-xl md:text-lg sm:text-base text-xs transition-all duration-300">
           The Wedding of
         </h2>
-        <h1 className="font-italiana lg:text-8xl md:text-7xl sm:text-6xl text-5xl transition-all duration-300">
-          {getFirstName(groomName)}
-        </h1>
-        <p className="font-italiana lg:text-8xl md:text-7xl sm:text-6xl text-5xl transition-all duration-300">
-          &
-        </p>
-        <h1 className="font-italiana lg:text-8xl md:text-7xl sm:text-6xl text-5xl transition-all duration-300">
-          {getFirstName(brideName)}
-        </h1>
-        <p className="font-inter lg:text-2xl md:text-lg hidden md:flex lg:mt-20 mt-10 duration-300 transition-all font-extralight">
-          {weddingDate}
-        </p>
-      </div>
 
-      <div className="flex-1 min-h-0 relative">
-        <img
-          src={jumbotronImage}
-          alt=""
-          className="h-full w-full object-cover brightness-60"
-        />
-        <p className="font-inter md:hidden absolute bottom-4 left-1/2 -translate-1/2 z-10 flex text-base text-white font-extralight duration-300 transition-all">
-          {weddingDate}
-        </p>
-      </div>
+        <h1 className="font-italiana uppercase tracking-wide text-balance lg:text-5xl md:text-4xl sm:text-3xl text-2xl transition-all duration-300">
+          {getFirstName(groomName)} & {getFirstName(brideName)}
+        </h1>
 
-      {/* <div className="absolute lg:w-30 md:w-25 w-20 aspect-square rounded-full border-2 top-1/2 left-1/2 -translate-1/2 transition-all duration-300 "></div> */}
+        {weddingDate && (
+          <p className="font-inter uppercase font-extralight tracking-[0.3em] lg:text-base md:text-sm text-xs transition-all duration-300">
+            {formatDateWithDots(weddingDate)}
+          </p>
+        )}
+      </div>
     </motion.div>
   );
 }

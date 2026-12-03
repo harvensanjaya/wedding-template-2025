@@ -47,7 +47,7 @@ export default function Navbar({
         }}
       >
         <div className="flex justify-center items-center w-full max-w-250 mx-auto">
-          <div className="flex-1 text-white font-italiana text-2xl px-5">
+          <div className="flex-1 text-white font-italiana md:text-lg text-base px-5">
             {getFirstName(groomName)} & {getFirstName(brideName)}
           </div>
           <ul className="flex-1 md:flex hidden font-inter gap-10 justify-end text-base text-white ">
