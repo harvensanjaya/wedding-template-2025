@@ -1,3 +1,4 @@
+import { AnimatePresence } from "motion/react";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
@@ -11,11 +12,13 @@ import GallerySection from "../components/Layouts/GallerySection";
 import GroomBrideSection from "../components/Layouts/GroomBrideSection";
 import HeroSection from "../components/Layouts/HeroSection";
 import InvitationNotFound from "../components/Layouts/InvitationNotFound";
+import LoadingScreen from "../components/Layouts/LoadingScreen";
 import Navbar from "../components/Layouts/Navbar";
 import RsvpSection from "../components/Layouts/RsvpSection";
 import SendGiftSection from "../components/Layouts/SendGiftSection";
 import WeddingSection from "../components/Layouts/WeddingSection";
 import WishesSection from "../components/Layouts/WishesSection";
+import { preloadCoupleAssets } from "../components/utils/preloadAssets";
 
 import GuestQrModal from "../components/Fragments/GuestQrModal";
 import QrFloatingButton from "../components/Fragments/QrFloatingButton";
@@ -72,20 +75,32 @@ export default function Home() {
     .sort((a, b) => a.row_order - b.row_order)
     .flatMap((row) => row.photos);
 
-  const toggleView = () => {
-    setIsActive(!isActive);
+  const openInvitation = () => {
+    setIsActive(false);
   };
 
-  // Fetch data couple (cuma sekali, tidak dobel lagi)
   useEffect(() => {
     if (!slug) return;
 
-    getCouple(slug)
-      .then(setCouple)
-      .catch(() => setError("Undangan tidak ditemukan"))
-      .finally(() => setLoading(false));
-  }, [slug]);
+    let cancelled = false;
 
+    getCouple(slug)
+      .then(async (data) => {
+        // tunggu semua aset penting siap sebelum loading screen dilepas
+        await preloadCoupleAssets(data);
+        if (!cancelled) setCouple(data);
+      })
+      .catch(() => {
+        if (!cancelled) setError("Undangan tidak ditemukan");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [slug]);
   useEffect(() => {
     if (!couple) return;
 
@@ -152,11 +167,7 @@ export default function Home() {
   };
 
   if (loading) {
-    return (
-      <div className="w-full h-screen flex items-center justify-center">
-        <p>Loading...</p>
-      </div>
-    );
+    return <LoadingScreen />;
   }
 
   if (error || !couple) {
@@ -169,10 +180,11 @@ export default function Home() {
 
   return (
     <div className="w-full">
-      {isActive ? (
-        <div className="w-full overflow-hidden">
+      <AnimatePresence>
+        {isActive && (
           <CoverScreen
-            onClick={toggleView}
+            key="cover"
+            onClick={openInvitation}
             coverImage={couple.image_cover ?? undefined}
             groomName={couple.groom.name}
             brideName={couple.bride.name}
@@ -183,22 +195,24 @@ export default function Home() {
             verifyLoading={verifyLoading}
             verifyError={verifyError}
           />
+        )}
+      </AnimatePresence>
 
-          {qrSvg && (
-            <GuestQrModal
-              isOpen={showQrModal}
-              guestName={guestName}
-              qrSvg={qrSvg}
-              onContinue={() => {
-                setShowQrModal(false);
-                if (qrModalMode === "initial") {
-                  toggleView();
-                }
-              }}
-            />
-          )}
-        </div>
-      ) : (
+      {qrSvg && (
+        <GuestQrModal
+          isOpen={showQrModal}
+          guestName={guestName}
+          qrSvg={qrSvg}
+          onContinue={() => {
+            setShowQrModal(false);
+            if (qrModalMode === "initial") {
+              openInvitation();
+            }
+          }}
+        />
+      )}
+
+      {!isActive && (
         <div className="w-full relative">
           <Navbar groomName={couple.groom.name} brideName={couple.bride.name} />
           <MusicPlayer
@@ -209,15 +223,6 @@ export default function Home() {
           />
 
           {guestSlug && qrSvg && <QrFloatingButton onClick={handleReopenQr} />}
-
-          {qrSvg && (
-            <GuestQrModal
-              isOpen={showQrModal}
-              guestName={guestName}
-              qrSvg={qrSvg}
-              onContinue={() => setShowQrModal(false)}
-            />
-          )}
 
           <HeroSection
             id="hero"
